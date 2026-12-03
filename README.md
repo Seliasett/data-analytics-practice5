@@ -93,3 +93,16 @@ py -m streamlit run dashboard.py
 ```
 
 Таблица сегментов находится в `day08/data/segments.csv`, графики — в `day08/charts/`. Правила сегментов, дата наблюдения `2026-01-01` и обоснование порогов описаны в `day08/README.md`. Streamlit содержит вкладку **Сегментация** с фильтром по сегменту и двумя графиками.
+
+## День 9 — SQLite benchmark
+
+Миллион строк и SQLite-база восстанавливаются локальными командами и не загружаются в GitHub:
+
+```powershell
+py day09/generate_sales.py
+py day09/load_to_sqlite.py
+py day09/benchmark.py
+py -m unittest discover -s day09/tests -p "test_*.py" -v
+```
+
+Результаты benchmark находятся в `day09/data/benchmark_results.csv`, планы — в `day09/data/explain_plans.txt`. Описание данных, пакетной загрузки и интерпретации находится в `day09/README.md`.

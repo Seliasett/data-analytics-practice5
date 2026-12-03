@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+day09/data/sales_million.csv
+day09/data/analytics.db

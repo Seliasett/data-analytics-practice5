@@ -1,0 +1,11 @@
+EXPLAIN QUERY PLAN: до индексов
+q1_sale_date_categories: (7, 0, 216, 'SCAN sales'); (11, 0, 0, 'USE TEMP B-TREE FOR GROUP BY'); (50, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
+q2_region_channels: (7, 0, 216, 'SCAN sales'); (42, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
+
+EXPLAIN QUERY PLAN: после индексов
+q1_sale_date_categories: (8, 0, 61, 'SEARCH sales USING INDEX idx_sales_sale_date (sale_date=?)'); (13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY'); (52, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
+q2_region_channels: (8, 0, 61, 'SEARCH sales USING INDEX idx_sales_region_channel (region=? AND channel=?)'); (43, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
+
+Медианы из пяти запусков
+q1_sale_date_categories: до=503.334 мс; после=39.739 мс; изменение=92.10%
+q2_region_channels: до=602.857 мс; после=367.859 мс; изменение=38.98%
