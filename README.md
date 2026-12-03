@@ -81,3 +81,15 @@ py -m unittest discover -s day07/tests -p "test_*.py" -v
 ```
 
 Результаты находятся в `day07/data/`: сырье `sales_raw.csv`, набор с ошибками `sales_corrupt.csv`, чистый результат `sales_clean.csv`, карантин `quarantine.csv` и журнал `cleaning_report.json`.
+
+## День 8 — RFM-сегментация
+
+День 8 использует синтетические обезличенные идентификаторы и не включает реальные контактные данные.
+
+```powershell
+py day08/segment.py
+py -m unittest discover -s day08/tests -p "test_*.py" -v
+py -m streamlit run dashboard.py
+```
+
+Таблица сегментов находится в `day08/data/segments.csv`, графики — в `day08/charts/`. Правила сегментов, дата наблюдения `2026-01-01` и обоснование порогов описаны в `day08/README.md`. Streamlit содержит вкладку **Сегментация** с фильтром по сегменту и двумя графиками.
