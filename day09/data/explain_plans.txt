@@ -7,5 +7,5 @@ q1_sale_date_categories: (8, 0, 61, 'SEARCH sales USING INDEX idx_sales_sale_dat
 q2_region_channels: (8, 0, 61, 'SEARCH sales USING INDEX idx_sales_region_channel (region=? AND channel=?)'); (43, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
 
 Медианы из пяти запусков
-q1_sale_date_categories: до=503.334 мс; после=39.739 мс; изменение=92.10%
-q2_region_channels: до=602.857 мс; после=367.859 мс; изменение=38.98%
+q1_sale_date_categories: до=287.249 мс; после=24.009 мс; изменение=91.64%
+q2_region_channels: до=320.056 мс; после=233.941 мс; изменение=26.91%

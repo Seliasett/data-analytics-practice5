@@ -1,0 +1,13 @@
+{
+  "run_number": 1,
+  "mode": "full",
+  "day09_rows": 1000000,
+  "sha256": {
+    "day07/data/cleaning_report.json": "99eb585448c7becea1d6957e2ca131eaf1b822969ebe3cf9d9a49150e55b0f56",
+    "day07/data/sales_clean.csv": "819388e34e2639c058f289bbaf8c32a04009c91ff2ec899c454c864644cbd180",
+    "day07/data/quarantine.csv": "ddddfe36e170d6ec63cfda019c09dc462d62393b2b2ea560a9c006c695856b75",
+    "day08/data/segments.csv": "1b0e1c09b2077f7a9109f6db59742f12ad59ee9027b8bf5448ec2b8356bcd59a",
+    "day10/data/test_forecasts.csv": "bcd7a10fca3286aeb98016c4b793ee3e946d4a1ab48eee422788027856ab4af3",
+    "day09/data/benchmark_results.csv": "91f7dcd99d0f1512ff570d90f6da0d348c3f1399f7eb90b027d41c44ee7447bd"
+  }
+}

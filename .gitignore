@@ -1,4 +1,5 @@
 __pycache__/
 *.py[cod]
+.venv/
 day09/data/sales_million.csv
 day09/data/analytics.db
