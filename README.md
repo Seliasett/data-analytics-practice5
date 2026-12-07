@@ -106,3 +106,15 @@ py -m unittest discover -s day09/tests -p "test_*.py" -v
 ```
 
 Результаты benchmark находятся в `day09/data/benchmark_results.csv`, планы — в `day09/data/explain_plans.txt`. Описание данных, пакетной загрузки и интерпретации находится в `day09/README.md`.
+
+## День 10 — временной прогноз продаж
+
+Прогнозируется дневная выручка магазина. Сравниваются naive-модель (вчерашний день) и скользящее среднее за 7 дней; тест — последние 7 из 30 дат без утечки будущего.
+
+```powershell
+py setup_db.py
+py day10/forecast.py
+py -m streamlit run dashboard.py
+```
+
+Результаты находятся в `day10/data/test_forecasts.csv` и `day10/charts/daily_forecast.png`. Подробное описание сценария, временного разбиения, MAE и ограничений — в `day10/README.md`.

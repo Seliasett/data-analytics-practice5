@@ -9,6 +9,7 @@ import streamlit as st
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "shop.db"
 SEGMENTS_PATH = BASE_DIR / "day08" / "data" / "segments.csv"
+FORECASTS_PATH = BASE_DIR / "day10" / "data" / "test_forecasts.csv"
 
 
 @st.cache_data
@@ -32,6 +33,13 @@ def load_segments():
     return pd.read_csv(SEGMENTS_PATH)
 
 
+@st.cache_data
+def load_forecasts():
+    if not FORECASTS_PATH.exists():
+        return None
+    return pd.read_csv(FORECASTS_PATH)
+
+
 st.set_page_config(page_title="Аналитика магазина", layout="wide")
 st.title("Аналитика интернет-магазина")
 
@@ -39,7 +47,9 @@ if not DB_PATH.exists():
     st.error("База данных не найдена. Запустите setup_db.py")
     st.stop()
 
-sales_tab, segment_tab = st.tabs(["Продажи", "Сегментация"])
+sales_tab, segment_tab, forecast_tab = st.tabs(
+    ["Продажи", "Сегментация", "Прогноз"]
+)
 
 with sales_tab:
     st.write("Интерактивная панель для анализа продаж")
@@ -205,4 +215,48 @@ with segment_tab:
             filtered_segments.to_csv(index=False).encode("utf-8-sig"),
             file_name="segments_export.csv",
             mime="text/csv",
+        )
+
+with forecast_tab:
+    st.write("Прогноз дневной выручки на последние 7 дней")
+    forecasts = load_forecasts()
+    if forecasts is None:
+        st.warning(
+            "Таблица прогнозов не найдена. Запустите: py day10/forecast.py"
+        )
+    else:
+        naive_mae = forecasts["naive_abs_error"].mean()
+        moving_mae = forecasts["moving_average_abs_error"].mean()
+
+        col1, col2 = st.columns(2)
+        col1.metric("MAE: вчерашний день", f"{naive_mae:,.2f}")
+        col2.metric("MAE: среднее 7 дней", f"{moving_mae:,.2f}")
+
+        chart_data = forecasts.rename(
+            columns={
+                "actual_revenue": "Факт",
+                "naive_forecast": "Naive: вчера",
+                "moving_average_forecast": "Среднее 7 дней",
+            }
+        )
+        fig = px.line(
+            chart_data,
+            x="date",
+            y=["Факт", "Naive: вчера", "Среднее 7 дней"],
+            title="Факт и тестовые прогнозы дневной выручки",
+            markers=True,
+        )
+        st.plotly_chart(fig, use_container_width=True)
+
+        st.subheader("Тестовые прогнозы")
+        st.dataframe(forecasts, use_container_width=True)
+        st.download_button(
+            "Экспорт прогнозов в CSV",
+            forecasts.to_csv(index=False).encode("utf-8-sig"),
+            file_name="test_forecasts.csv",
+            mime="text/csv",
+        )
+        st.caption(
+            "Разбиение: первые 23 дня — обучение, последние 7 — тест. "
+            "Модели оцениваются только по будущим относительно обучения датам."
         )
